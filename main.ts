@@ -87,6 +87,9 @@ function main(): void {
     throw new Error(`need 3-4 screenshots, found ${screenshots.length}`);
   }
   const dossier = buildDossier(gameFiles, screenshots);
+  if (Buffer.byteLength(dossier, 'utf8') > 1536 * 1024) {
+    throw new Error('dossier.json exceeds the 1.5 MiB cap');
+  }
   writeFileSync(join(outputRoot, 'dossier.json'), dossier);
   const total = gameFiles.length + screenshots.length;
   console.log(`BotArena: wrote ${total} files + dossier.json (${statSync(join(outputRoot, 'dossier.json')).size} bytes) to ${outputRoot}`);
